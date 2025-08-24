@@ -18,7 +18,6 @@ public class UserService {
         return userClient.getAllUsers().block();
     }
 
-    @Retry(name = "userService")
     public UserDto getUserById(Long id){
         return userClient.getUser(id).block();
     }
