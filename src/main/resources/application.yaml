@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: mock-client
+
+server:
+  port: 8081
+
+
+client:
+  external:
+    url: http://localhost:8080
+    username: user1
+    password: password1
+
+resilience4j:
+  retry:
+    configs:
+      default:
+        max-attempts: 10
+        wait-duration: 2s
+        retry-exceptions:
+          - org.springframework.web.reactive.function.client.WebClientRequestException
+          - org.springframework.web.reactive.function.client.WebClientResponseException.InternalServerError
+          - org.springframework.web.reactive.function.client.WebClientResponseException.ServiceUnavailable
+          - org.springframework.web.reactive.function.client.WebClientResponseException.GatewayTimeout
+    instances:
+      userService:
+        base-config: default
+
+
+logging:
+  level:
+    io.github.resilience4j: DEBUG
